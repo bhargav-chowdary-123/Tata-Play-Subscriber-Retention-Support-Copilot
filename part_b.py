@@ -294,7 +294,7 @@ def main() -> None:
     print("no-action cost: INR", no_action_cost)
     print("offer-everybody cost: INR", offer_everybody_cost)
 
-    selected_is_forest = forest_test["cost"] <= logistic_test["cost"]
+    selected_is_forest =  min(forest_threshold_costs) <= min(logistic_threshold_costs)
     selected_model = forest_best if selected_is_forest else logistic_best
     selected_threshold = forest_threshold if selected_is_forest else logistic_threshold
     selected_probability = (
