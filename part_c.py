@@ -13,6 +13,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
 SEED = 42
+CHOSEN_K = 4
 CLUSTER_FEATURES = [
     "tenure_months",
     "hours_watched_per_week",
