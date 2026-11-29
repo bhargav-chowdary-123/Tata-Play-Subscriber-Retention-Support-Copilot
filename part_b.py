@@ -142,9 +142,9 @@ def main() -> None:
         numeric=leaky_numeric,
         categorical=leaky_categorical,
     )
-    leaky_model.fit(X_train, y_train)
-    leaky_prediction = leaky_model.predict(X_val)
-    leaky_metrics = classification_report(y_val, leaky_prediction)
+    leaky_columns = leaky_numeric + leaky_categorical
+    leaky_model.fit(feature_frame.loc[X_train.index, leaky_columns], y_train)
+    leaky_prediction = leaky_model.predict(feature_frame.loc[X_val.index, leaky_columns])
     print("with leakage columns:", leaky_metrics)
 
     clean_model = make_pipeline(
