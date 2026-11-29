@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project outputs
+outputs/
+data/clean/
+data/tataplay.db
+__pycache__/
+.pytest_cache/
