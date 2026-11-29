@@ -54,7 +54,7 @@ def build_classifier_chain(system_prompt: str):
     safe_prompt = system_prompt.replace("{", "{{").replace("}", "}}")
     prompt = ChatPromptTemplate.from_messages(
         [
-            ("system", system_prompt),
+            ("system", safe_prompt),
             ("human", "{ticket}"),
         ]
     )
