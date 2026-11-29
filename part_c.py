@@ -66,6 +66,8 @@ def main() -> None:
     sweep_frame = pd.DataFrame(sweep)
     print(sweep_frame.to_string(index=False))
 
+    best_silhouette_k = int(sweep_frame.loc[sweep_frame["silhouette"].idxmax(), "k"])
+    print("\nK with highest silhouette:", best_silhouette_k)
     chosen_k = CHOSEN_K
     print("\nchosen K:", chosen_k)
 
