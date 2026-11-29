@@ -157,7 +157,7 @@ def main() -> None:
     with open("sql/queries.sql", "r", encoding="utf-8") as f:
         sql = f.read()
 
-    queries = [q.strip() for q in sql.split(";") if q.strip() and not q.strip().startswith("--")]
+    queries = []
     titles = [
         "Q1 revenue by plan",
         "Q2 subscribers who never successfully recharged",
