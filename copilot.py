@@ -2,19 +2,17 @@
 
 import json
 import os
-import sqlite3
 
 import joblib
 import numpy as np
 import pandas as pd
-from pydantic import BaseModel, Field, ValidationError
+from pydantic import BaseModel, ValidationError
 from typing import Literal
 
 from features import CAT_FEATURES, NUM_FEATURES, build_features
 from llm_client import call_llm
 from part_d import build_collection, retrieve
 
-DB_PATH = "data/tataplay.db"
 MODEL_PATH = "outputs/churn_model.joblib"
 
 
@@ -58,10 +56,7 @@ def build_brief(
     """Create and validate one retention brief for a subscriber."""
     feature_row = read_subscriber(subscriber_id, subscribers, recharges)
 
-    stored_probability = pd.read_csv("outputs/test_scores.csv")
-    stored_probability = stored_probability[
-        stored_probability["subscriber_id"] == subscriber_id
-    ]
+    stored_probability = test_scores[test_scores["subscriber_id"] == subscriber_id]
 
     if stored_probability.empty:
         raise ValueError(f"No test score found for {subscriber_id}")
