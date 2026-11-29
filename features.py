@@ -26,6 +26,10 @@ def build_features(subscribers: pd.DataFrame, recharges: pd.DataFrame) -> pd.Dat
     missing recency value.
     """
     df = subscribers.copy()
+    
+    recharges = recharges.copy()
+    recharges["recharge_date"] = pd.to_datetime(recharges["recharge_date"], errors="coerce")
+    recharges = recharges[~(recharges["recharge_date"] >= CUTOFF_DATE)]
 
     successful = recharges[recharges["status"] == "success"]
     failed = recharges[recharges["status"] == "failed"]
