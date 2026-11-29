@@ -51,6 +51,7 @@ def llm_step(prompt_value) -> str:
 
 def build_classifier_chain(system_prompt: str):
     """Return a prompt, function and parser chain for ticket classification."""
+    safe_prompt = system_prompt.replace("{", "{{").replace("}", "}}")
     prompt = ChatPromptTemplate.from_messages(
         [
             ("system", system_prompt),
@@ -374,6 +375,7 @@ def answer_question(collection, question: str, grounded: bool = True) -> dict:
 def run_rag() -> None:
     """Evaluate retrieval, grounding and the smaller-chunk configuration."""
     evaluation = pd.read_csv("data/raw/policy_eval.csv")
+    n_answerable = int(evaluation["expected_file"].notna().sum())
     policy_files = sorted(
         name for name in os.listdir(POLICY_DIR) if name.endswith(".txt")
     )
@@ -447,7 +449,7 @@ def run_rag() -> None:
         )
 
     print("keyword baseline top-1 correct:", baseline_correct, f"of {n_answerable}")
-    print("grounded answers containing expected fact:", grounded_fact_hits, "of 12")
+    print("grounded answers containing expected fact:", grounded_fact_hits, f"of {n_answerable}")
 
     small_collection = build_collection(chunk_size=200, chunk_overlap=30)
     small_fact_hits = 0
@@ -463,8 +465,8 @@ def run_rag() -> None:
 
     print("\n=== SMALL CHUNK EXPERIMENT ===")
     print("small chunks:", len(small_collection.get()["ids"]))
-    print("expected fact in top-3 chunks:", small_top_three_hits, "of 12")
-    print("grounded answers containing expected fact:", small_fact_hits, "of 12")
+    print("expected fact in top-3 chunks:", small_top_three_hits, f"of {n_answerable}")
+    print("grounded answers containing expected fact:", small_fact_hits, f"of {n_answerable}")
 
 
 def main() -> None:
