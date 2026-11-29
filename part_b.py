@@ -236,8 +236,10 @@ def main() -> None:
     forest_grid.fit(X_train, y_train)
 
     print("\n=== GRID SEARCH ===")
-    print("logistic regression combinations: 5; fits behind the scenes: 25")
-    print("random forest combinations: 45; fits behind the scenes: 225")
+    for label, grid in [("logistic regression", logistic_grid), ("random forest", forest_grid)]:
+        combinations = len(grid.cv_results_["params"])
+        print(f"{label} combinations: {combinations}; "
+              f"fits behind the scenes: {combinations * cv.get_n_splits()}")
 
     for name, search in [("logistic regression", logistic_grid), ("random forest", forest_grid)]:
         print(f"\n{name}")
