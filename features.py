@@ -3,7 +3,7 @@
 import numpy as np
 import pandas as pd
 
-SNAPSHOT_DATE = pd.Timestamp("2026-03-31")
+SNAPSHOT_DATE = pd.Timestamp("2026-04-01")
 
 NUM_FEATURES = [
     "tenure_months", "age", "add_on_count", "monthly_recharge_inr",
