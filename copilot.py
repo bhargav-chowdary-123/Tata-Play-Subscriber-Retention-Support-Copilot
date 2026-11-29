@@ -50,6 +50,7 @@ def build_brief(
     subscribers: pd.DataFrame,
     recharges: pd.DataFrame,
     segments: pd.DataFrame,
+    test_scores: pd.DataFrame,
     collection,
     model,
 ) -> dict:
@@ -152,6 +153,7 @@ def main() -> None:
     recharges = pd.read_csv("data/clean/recharges.csv")
     segments = pd.read_csv("outputs/segments.csv")
     priority = pd.read_csv("outputs/retention_priority.csv")
+    test_scores = pd.read_csv("outputs/test_scores.csv")
 
     model = joblib.load(MODEL_PATH)
     collection = build_collection()
@@ -165,6 +167,7 @@ def main() -> None:
                 subscribers,
                 recharges,
                 segments,
+                test_scores,
                 collection,
                 model,
             )
