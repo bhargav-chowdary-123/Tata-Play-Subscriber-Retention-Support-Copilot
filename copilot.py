@@ -66,6 +66,7 @@ def build_brief(
 
     X = pd.DataFrame([feature_row[NUM_FEATURES + CAT_FEATURES]])
     X = X.replace({None: np.nan})
+    X[NUM_FEATURES] = X[NUM_FEATURES].apply(pd.to_numeric, errors="coerce")
     rescored_probability = float(model.predict_proba(X)[:, 1][0])
 
     assert abs(probability - rescored_probability) < 0.0001
