@@ -432,8 +432,8 @@ def run_rag() -> None:
     result.to_csv("outputs/rag_eval.csv", index=False)
 
     print("\n=== RETRIEVAL EVALUATION ===")
-    print("top-3 file hits:", top_three_hits, "of 12")
-    print("top-1 file hits:", top_one_hits, "of 12")
+    print("top-3 file hits:", top_three_hits, f"of {n_answerable}")
+    print("top-1 file hits:", top_one_hits, f"of {n_answerable}")
     print("answerable top-1 similarity range:",
           min(answerable_similarities), max(answerable_similarities))
     print("unanswerable top-1 similarities:", unanswerable_similarities)
@@ -446,7 +446,7 @@ def run_rag() -> None:
             keyword_baseline(row.question, policy_files) == row.expected_file
         )
 
-    print("keyword baseline top-1 correct:", baseline_correct, "of 12")
+    print("keyword baseline top-1 correct:", baseline_correct, f"of {n_answerable}")
     print("grounded answers containing expected fact:", grounded_fact_hits, "of 12")
 
     small_collection = build_collection(chunk_size=200, chunk_overlap=30)
