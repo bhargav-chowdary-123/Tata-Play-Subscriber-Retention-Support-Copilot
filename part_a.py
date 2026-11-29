@@ -158,6 +158,11 @@ def main() -> None:
         sql = f.read()
 
     queries = []
+    for chunk in sql.split(";"):
+        lines = [ln for ln in chunk.splitlines() if not ln.strip().startswith("--")]
+        query = "\n".join(lines).strip()
+        if query:
+            queries.append(query)
     titles = [
         "Q1 revenue by plan",
         "Q2 subscribers who never successfully recharged",
