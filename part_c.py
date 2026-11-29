@@ -66,7 +66,7 @@ def main() -> None:
     sweep_frame = pd.DataFrame(sweep)
     print(sweep_frame.to_string(index=False))
 
-    chosen_k = 4
+    chosen_k = CHOSEN_K
     print("\nchosen K:", chosen_k)
 
     kmeans = KMeans(n_clusters=chosen_k, n_init=10, random_state=SEED)
