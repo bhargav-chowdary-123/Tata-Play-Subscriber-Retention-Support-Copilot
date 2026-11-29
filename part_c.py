@@ -161,7 +161,11 @@ def main() -> None:
     for pair in high_correlation:
         print(pair)
 
-    stayers = subscribers[subscribers["churned"] == 0].copy()
+    held_out_ids = set(test_scores["subscriber_id"])
+    stayers = subscribers[
+        (subscribers["churned"] == 0)
+        & ~subscribers["subscriber_id"].isin(held_out_ids)
+    ].copy()
     X_spend = stayers[SPEND_FEATURES]
     y_spend = stayers["next_cycle_recharge_inr"]
 
